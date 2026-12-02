@@ -1,0 +1,5 @@
+object A;
+object B;
+morphism f : A \to B;
+morphism g : A \to B = \id_{B} \circ f;
+morphism h : A \to B = f \circ \id_{A};

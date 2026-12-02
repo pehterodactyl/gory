@@ -1,0 +1,5 @@
+passorder.gry:2:8: error: object 'A' is already declared
+passorder.gry:1:8: note: previous declaration of 'A' is here
+passorder.gry:4:24: error: morphism 'q' is not declared
+passorder.gry:3:10: error: morphism 'f' is defined in terms of itself
+passorder.gry:3:24: note: 'f' uses 'f' here

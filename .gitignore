@@ -1,0 +1,14 @@
+# Build output: object files, the -MMD dependency files beside them, and the
+# binary. A bare pattern rather than build/debug/ so that BUILD=release, which
+# the Makefile supports, is covered by the same line.
+build/
+
+# A FAILING golden case's actual output. The test harness writes NAME.got-out
+# and NAME.got-err only when a case fails, and deletes them when it passes - so
+# one of these in a commit is a committed failure.
+#
+# The expected files beside them are NOT ignored and must not be: .out, .err
+# and .status ARE the test suites. Ignoring them because they look like build
+# products would remove every assertion in the project.
+*.got-out
+*.got-err

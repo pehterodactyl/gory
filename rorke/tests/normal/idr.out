@@ -1,0 +1,5 @@
+ir
+  morphism withid
+    generator f
+  morphism plain
+    generator f

@@ -1,0 +1,5 @@
+object A;
+object B;
+morphism f : A \to B;
+morphism withid : A \to B = f \circ \id_{A};
+morphism plain : A \to B = f;

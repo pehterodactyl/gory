@@ -1,0 +1,3 @@
+reaches.gry:3:10: error: morphism 'g' is defined in terms of itself
+reaches.gry:3:24: note: 'g' uses 'h' here
+reaches.gry:4:24: note: 'h' uses 'g' here

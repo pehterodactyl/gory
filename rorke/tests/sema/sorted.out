@@ -1,0 +1,7 @@
+objects
+  object A 3:8
+  object M 2:8
+  object Z 1:8
+morphisms
+  morphism a 5:10
+  morphism z 4:10

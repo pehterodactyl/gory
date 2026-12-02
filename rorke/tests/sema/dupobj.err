@@ -1,0 +1,2 @@
+dupobj.gry:2:8: error: object 'A' is already declared
+dupobj.gry:1:8: note: previous declaration of 'A' is here

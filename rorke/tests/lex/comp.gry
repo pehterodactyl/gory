@@ -1,0 +1,1 @@
+morphism g = \id_{A} \circ f ;

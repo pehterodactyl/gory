@@ -1,0 +1,8 @@
+objects
+  object A 1:8
+  object B 2:8
+  object C 3:8
+morphisms
+  morphism f 4:10
+  morphism g 5:10
+  morphism h 6:10

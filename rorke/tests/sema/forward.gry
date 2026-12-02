@@ -1,0 +1,3 @@
+morphism f : A \to B;
+object A;
+object B;

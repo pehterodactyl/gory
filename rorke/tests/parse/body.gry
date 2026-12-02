@@ -1,0 +1,4 @@
+object A;
+object B;
+morphism f : A \to B;
+morphism g : A \to B = f;

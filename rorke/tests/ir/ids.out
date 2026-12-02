@@ -1,0 +1,7 @@
+ir
+  morphism g
+    compose
+      id B
+      generator f
+  morphism i
+    id A

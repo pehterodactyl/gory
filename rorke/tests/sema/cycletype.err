@@ -1,0 +1,2 @@
+cycletype.gry:3:10: error: morphism 'f' is defined in terms of itself
+cycletype.gry:3:24: note: 'f' uses 'f' here

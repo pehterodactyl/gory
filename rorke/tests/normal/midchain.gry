@@ -1,0 +1,6 @@
+object A;
+object B;
+object C;
+morphism f : A \to B;
+morphism g : B \to C;
+morphism padded : A \to C = g \circ \id_{B} \circ f;

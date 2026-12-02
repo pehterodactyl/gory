@@ -1,0 +1,7 @@
+ir
+  morphism ia
+    id A
+  morphism ib
+    id B
+  morphism twice
+    id A

@@ -1,0 +1,5 @@
+object A;
+morphism f : A \to A = g;
+morphism g : A \to A = f;
+morphism p : A \to A = q;
+morphism q : A \to A = p;

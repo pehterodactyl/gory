@@ -1,0 +1,7 @@
+ir
+  morphism h
+    generator f
+  morphism k
+    compose
+      generator g
+      generator f

@@ -1,0 +1,3 @@
+typeorder.gry:4:10: error: morphism 'f' is defined in terms of itself
+typeorder.gry:4:24: note: 'f' uses 'f' here
+typeorder.gry:3:10: error: morphism 'g' is declared 'A \to B' but its body is 'A \to A'

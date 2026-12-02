@@ -1,0 +1,1 @@
+suppress.gry:8:26: error: cannot compose: left operand has domain 'A', right operand has codomain 'C'
