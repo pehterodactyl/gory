@@ -1,0 +1,3 @@
+mismatch.gry:5:10: error: morphism 'g' is declared 'A \to C' but its body is 'A \to B'
+mismatch.gry:6:10: error: morphism 'h' is declared 'C \to B' but its body is 'A \to B'
+mismatch.gry:7:10: error: morphism 'k' is declared 'B \to C' but its body is 'A \to B'

@@ -1,0 +1,12 @@
+program
+  object A 1:8
+  morphism f 2:10
+    dom A 2:14
+    cod A 2:20
+    id A 2:29
+  morphism g 3:10
+    dom A 3:14
+    cod A 3:20
+    compose 3:32
+      id A 3:29
+      id A 3:43

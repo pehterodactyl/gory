@@ -1,0 +1,2 @@
+undefcomp.gry:2:24: error: morphism 'g' is not declared
+undefcomp.gry:2:32: error: morphism 'h' is not declared

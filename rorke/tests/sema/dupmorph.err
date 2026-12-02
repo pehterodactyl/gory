@@ -1,0 +1,2 @@
+dupmorph.gry:3:10: error: morphism 'f' is already declared
+dupmorph.gry:2:10: note: previous declaration of 'f' is here

@@ -1,0 +1,6 @@
+# tests/lex/crlf.gry tests the lexer's handling of carriage returns, so its line
+# endings are not formatting - they are the fixture. -text disables end-of-line
+# conversion for this one file, which keeps a clone on a machine with
+# core.autocrlf=true from normalizing it to LF and leaving crlf.out describing a
+# file that no longer exists as written.
+rorke/tests/lex/crlf.gry -text

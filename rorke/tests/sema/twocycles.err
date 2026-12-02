@@ -1,0 +1,6 @@
+twocycles.gry:2:10: error: morphism 'f' is defined in terms of itself
+twocycles.gry:2:24: note: 'f' uses 'g' here
+twocycles.gry:3:24: note: 'g' uses 'f' here
+twocycles.gry:4:10: error: morphism 'p' is defined in terms of itself
+twocycles.gry:4:24: note: 'p' uses 'q' here
+twocycles.gry:5:24: note: 'q' uses 'p' here

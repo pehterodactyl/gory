@@ -1,0 +1,1 @@
+badjoin.gry:6:26: error: cannot compose: left operand has domain 'C', right operand has codomain 'B'

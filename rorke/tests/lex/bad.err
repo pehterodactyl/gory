@@ -1,0 +1,3 @@
+bad.gry:1:8: error: unexpected character '@'
+bad.gry:2:1: error: unknown command \frobnicate
+bad.gry:3:1: error: expected a command name after '\'

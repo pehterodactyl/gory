@@ -1,0 +1,5 @@
+object Z;
+object M;
+object A;
+morphism z : A \to A;
+morphism a : A \to A;

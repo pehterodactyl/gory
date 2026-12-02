@@ -1,0 +1,1 @@
+idmismatch.gry:3:10: error: morphism 'f' is declared 'A \to B' but its body is 'A \to A'

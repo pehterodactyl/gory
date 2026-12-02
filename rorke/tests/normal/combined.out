@@ -1,0 +1,11 @@
+ir
+  morphism mid
+    compose
+      generator g
+      generator f
+  morphism k
+    compose
+      compose
+        generator h
+        generator g
+      generator f

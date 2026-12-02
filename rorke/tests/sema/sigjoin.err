@@ -1,0 +1,2 @@
+sigjoin.gry:6:20: error: object 'Q' is not declared
+sigjoin.gry:6:26: error: cannot compose: left operand has domain 'C', right operand has codomain 'B'

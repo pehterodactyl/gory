@@ -1,0 +1,5 @@
+object A;
+object B;
+morphism ia : A \to A = \id_{A};
+morphism ib : B \to B = \id_{B};
+morphism twice : A \to A = \id_{A} \circ \id_{A};

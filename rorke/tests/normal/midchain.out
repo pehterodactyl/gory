@@ -1,0 +1,5 @@
+ir
+  morphism padded
+    compose
+      generator g
+      generator f

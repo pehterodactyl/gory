@@ -1,0 +1,3 @@
+mutual.gry:2:10: error: morphism 'f' is defined in terms of itself
+mutual.gry:2:24: note: 'f' uses 'g' here
+mutual.gry:3:24: note: 'g' uses 'f' here

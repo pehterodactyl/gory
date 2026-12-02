@@ -1,0 +1,7 @@
+object A;
+object B;
+object C;
+morphism f : A \to B;
+morphism g : B \to C;
+morphism h : A \to C = g \circ f;
+morphism k : A \to C = h;

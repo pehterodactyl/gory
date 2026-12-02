@@ -1,0 +1,9 @@
+object A;
+object B;
+object C;
+object D;
+morphism f : A \to B;
+morphism g : B \to C;
+morphism h : C \to D;
+morphism mid : A \to C = g \circ \id_{B} \circ f;
+morphism k : A \to D = h \circ mid;

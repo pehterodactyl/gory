@@ -1,0 +1,2 @@
+selfloop.gry:2:10: error: morphism 'f' is defined in terms of itself
+selfloop.gry:2:24: note: 'f' uses 'f' here

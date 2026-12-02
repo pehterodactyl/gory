@@ -1,0 +1,11 @@
+program
+  object A 1:8
+  object B 2:8
+  morphism f 3:10
+    dom A 3:14
+    cod B 3:20
+    generator
+  morphism g 4:10
+    dom A 4:14
+    cod B 4:20
+    ref f 4:24
