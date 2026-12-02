@@ -1,0 +1,53 @@
+# Runs the golden-file suites on every push and pull request.
+#
+# WHY THIS EXISTS, beyond the usual: the 61 cases under rorke/tests only protect
+# the project when something runs them, and the Makefile builds with
+# -fsanitize=address,undefined - so every case here is also a memory and
+# undefined-behaviour check. A use-after-free in the IR's unique_ptr handling
+# surfaces as a failing case rather than as luck.
+#
+# It is also the ONLY place .gitattributes is actually tested. tests/lex/crlf.gry
+# carries carriage returns on purpose, and nothing locally ever round-trips it
+# through a clone; a fresh checkout here does, so if the `-text` attribute ever
+# stops working, crlf's golden fails in CI rather than quietly on someone else's
+# machine.
+
+name: tests
+
+on:
+  push:
+  pull_request:
+
+# Read-only: this workflow builds and tests, and must never need more.
+permissions:
+  contents: read
+
+# A second push to the same branch makes the first run's answer worthless.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Recorded in the log so a failure that is really a toolchain difference
+      # is diagnosable from the run alone. The Makefile asks for -std=c++20 and
+      # the project uses it (std::visit over a closed variant, aggregate
+      # paren-init), so the version matters.
+      - name: Compiler version
+        run: g++ --version
+
+      - name: Build and run the suites
+        working-directory: rorke
+        run: make test
+
+      # `make test` must not modify anything tracked - it writes NAME.got-out
+      # only for FAILING cases, and `make bless` is the only target allowed to
+      # touch a golden. If this step fails, the harness has started rewriting
+      # its own expectations, which would make every suite vacuously pass.
+      - name: Test run left the tree unmodified
+        run: git diff --exit-code
