@@ -131,7 +131,7 @@ namespace rorke::sema {
     // Borrows `program` for the Checker's whole lifetime. The program - and
     // the source buffer its string_views point into - must outlive both this
     // Checker and any SymbolTable check() returns.
-    explicit Checker(const ast::Program& program);
+    explicit Checker(const ast::Program& prog);
 
     // Runs all four passes and returns the symbol table, or nullopt if any
     // diagnostic reached Severity::Error.

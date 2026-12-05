@@ -34,7 +34,7 @@ namespace rorke::sema {
 
   }
 
-  Checker::Checker(const ast::Program& program) : program(program) {}
+  Checker::Checker(const ast::Program& prog) : program(prog) {}
 
   const std::vector<Diagnostic>& Checker::get_diagnostics() const {
     return diagnostics;
@@ -197,7 +197,16 @@ namespace rorke::sema {
 
     // Borrowed above, OWNED here: both of these belong to one run of the pass
     // and die with it.
-    std::map<const ast::MorphismDecl*, Colour> colour;
+    //
+    // The `{}` on both is load-bearing, not decoration. This is an aggregate,
+    // and check_acyclic() builds it as `CycleWalk walk{*this}` - naming the
+    // one member that has no sensible default and leaving these two to start
+    // empty, which is what the pass wants. Without the initialisers that is a
+    // -Wmissing-field-initializers warning on a line that is correct, and the
+    // alternatives are worse: spelling `{*this, {}, {}}` at the call site
+    // states twice what empty already means, and writing a constructor buys
+    // nothing for a type with one caller.
+    std::map<const ast::MorphismDecl*, Colour> colour{};
 
     // One entry per morphism currently open, innermost last. `via` is the
     // reference that led INTO this declaration, which is what the trace notes
@@ -208,7 +217,7 @@ namespace rorke::sema {
       SourceLocation via;
     };
 
-    std::vector<Step> path;
+    std::vector<Step> path{};
 
     struct ExprVisitor {
       CycleWalk& w;

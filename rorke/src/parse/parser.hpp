@@ -158,11 +158,14 @@ namespace rorke::parse {
 
       // Whether the current token is of that kind. Consumes nothing.
       //
-      // May well have no callers at layer 0: parse_program's dispatch reads
-      // better as a switch on peek().kind, and every other site wants match or
-      // expect. If it stays unused, delete it - token.hpp's rule about
-      // deliberate absences applies here too, each helper arriving with the
-      // construct that needs it.
+      // ONE CALLER, and it is match() directly above - no parse function asks
+      // this question itself. That is the layering working rather than an
+      // accident: parse_program's dispatch reads better as a switch on
+      // peek().kind, and every other site that tests a kind also wants to
+      // consume it, which is match or expect by definition. The helper earns
+      // its place as the predicate those two share, not as a tool for the
+      // productions, and it is the reason match() has no `peek().kind ==` in
+      // it to go stale against this one.
       bool check(lex::TokenKind kind) const;
 
       // Consume the current token if it is of that kind, and hand it back.

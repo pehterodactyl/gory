@@ -31,9 +31,20 @@
 //      that is not there, which no reader of a diff would notice.
 //
 //  WHAT THE FORMAT DOES NOT SHOW: SourceLocation::length. Every line gives a
-//  start only. For a node printed beside its name the extent is implied by the
-//  name, but Compose has no name, so the width of its `\circ` is the one span
-//  property the harness cannot see.
+//  start only, and for a node printed beside its name the extent is implied by
+//  the name. Compose has no name, so the width of its `\circ` is genuinely
+//  absent from the dump - but it is NOT an unchecked degree of freedom, which
+//  is the thing worth knowing before anyone writes a test for it. The parser
+//  assigns `circ->loc`: the operator token's whole SourceLocation, copied as a
+//  unit and never rebuilt field by field. The start printed here therefore pins
+//  the length, because a wrong length would have to come from the wrong token,
+//  and that moves the start too. Upstream the same holds for a different
+//  reason - the lexer derives a token's length and its text from one cursor
+//  position, so the lexeme in a tests/lex golden is what checks the length.
+//
+//  Which leaves `length` written in exactly one place and read in none.
+//  diagnostic.hpp records what it is for - underlining an extent - and nothing
+//  underlines yet. Printing it here would freeze a field no consumer has.
 //
 //  NOT A PRETTY-PRINTER. This does not emit gory source and is not round-trip
 //  anything: `\circ` prints as `compose`, and the nesting the source left

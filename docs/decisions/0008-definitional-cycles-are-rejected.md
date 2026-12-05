@@ -129,15 +129,36 @@ corner — the pair in 0006's example is the first program anyone writes when te
 language permits. The rejection is correct for layer 0 and will look arbitrary to anyone who
 arrives expecting a programming language rather than a description of a category.
 
-**Overlapping cycles report once.** Because a finished node is never re-entered, two cycles sharing
-an edge yield one diagnostic, at whichever the source-order traversal reached first. Fixing the
-reported loop can therefore reveal a second one on the next compile. This is a deliberate trade for
-the linearity and for not reporting the same loop from every entry point into it;
-`tests/sema/twocycles.err` shows the *disjoint* case, which does report both.
+**Overlapping cycles can report once.** The unit of reporting is not the cycle but the *back edge*
+— the one reference whose target was still on the current path when it was read. Because a finished
+node is never re-entered, every edge in the program is examined exactly once, so the number of
+cycle diagnostics equals the number of back edges found, and a single back edge may lie on many
+distinct loops. Two cycles therefore collapse into one diagnostic exactly when they share their
+back edge, which is narrower than sharing *an* edge. `tests/sema/overlap.err` is the case:
 
-**A long cycle produces a long diagnostic.** Ten morphisms in a loop is one error and ten notes.
-There is no elision, and no decision has been taken about what to do when the trace is longer than
-a screen.
+```
+morphism f : A \to A = g \circ h ;
+morphism g : A \to A = k ;
+morphism h : A \to A = k ;
+morphism k : A \to A = f ;
+```
+
+`f → g → k → f` and `f → h → k → f` share the back edge `k → f`, and only the first is reported —
+`h` is walked, reaches `k`, finds it finished, and stops. Fixing the reported loop reveals the
+second on the next compile. Two cycles sharing a *forward* edge both report, since each has its own
+back edge; `tests/sema/twocycles.err` shows the disjoint case doing the same. This is a deliberate
+trade for the linearity and for not reporting the same loop from every entry point into it.
+
+**The same declaration can carry two cycle errors.** A consequence of the above that is worth
+seeing written down, because it looks like a duplicate: when two loops through one morphism have
+distinct back edges, that morphism's name appears twice with the identical error text and a
+different note trace under each. The traces are what differ and what the reader needs. No decision
+has been taken about whether to merge such a group under one error line.
+
+**A long cycle produces a long diagnostic.** Ten morphisms in a loop is one error and ten notes:
+`tests/sema/longcycle.err` is exactly that, and its eleven lines are the frozen record that the
+trace grows with the loop. There is no elision, and no decision has been taken about what to do
+when the trace is longer than a screen.
 
 **A redeclared morphism appears in the graph as a node nothing can point at.** The walk enters from
 every declaration in `program.decls`, while every edge lands on a table entry — and after a

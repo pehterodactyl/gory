@@ -14,7 +14,8 @@
 #     make              build (debug mode)
 #     make BUILD=release
 #     make run ARGS=...
-#     make test            run the golden-file suite
+#     make test            run the golden-file suites and the unit binaries
+#     make unit            run only the unit binaries
 #     make bless           record current output as expected
 #     make clean
 # ============================================================================
@@ -62,7 +63,7 @@ INCLUDES := -I$(SRC_DIR)
 CXXFLAGS := $(CXXSTD) $(WARN) $(OPT) $(SANITIZE) $(INCLUDES)
 LDFLAGS  := $(SANITIZE)
 
-.PHONY: all run clean test bless tree
+.PHONY: all run clean test unit bless tree
 
 # Before any source exists, an unguarded link step would fail with a confusing
 # linker error, so say something useful instead.
@@ -88,6 +89,43 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 -include $(DEPS)
+
+# ============================================================================
+#  Unit test binaries
+# ============================================================================
+#  A unit test is a .cpp under tests/unit/ with its own main(), linked against
+#  every project object EXCEPT main.o - which is the only reason this works at
+#  all: src/main.cpp holds the driver's main, and two of them will not link.
+#  Dropping exactly one object is why the compiler does not have to be split
+#  into a library target first.
+#
+#  One binary per source file, not one binary with a registry: a test that
+#  crashes or trips a sanitizer takes down only its own case, and `make unit`
+#  still reports the others. The cost is a link per file, which at this size is
+#  nothing.
+#
+#  These are for properties with no .gry behind them. Anything a source file
+#  can express belongs in a golden suite instead, where the expectation is
+#  readable text rather than C++ - see tests/unit/token_roundtrip.cpp for the
+#  shape of the exception.
+# ============================================================================
+
+UNIT_DIR  := tests/unit
+UNIT_SRCS := $(wildcard $(UNIT_DIR)/*.cpp)
+UNIT_BINS := $(UNIT_SRCS:$(UNIT_DIR)/%.cpp=$(BUILD_DIR)/unit/%)
+
+# main.o is excluded by object path rather than by filtering SRCS, so the rule
+# keeps working if src/ is reorganised - the same layout-agnosticism the top of
+# this file claims.
+LIB_OBJS  := $(filter-out $(BUILD_DIR)/main.o,$(OBJS))
+
+$(BUILD_DIR)/unit/%: $(UNIT_DIR)/%.cpp $(LIB_OBJS)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -MMD -MP -MF $@.d $< $(LIB_OBJS) $(LDFLAGS) -o $@
+
+# -MF names the dependency file explicitly here: the output has no suffix for
+# -MMD to replace, so without it the .d lands somewhere surprising.
+-include $(UNIT_BINS:%=%.d)
 
 run: all
 	./$(BIN) $(ARGS)
@@ -177,8 +215,16 @@ TEST_DIRS   := $(LEX_DIR) $(PARSE_DIR) $(SEMA_DIR) $(IR_DIR) $(NORMAL_DIR)
 
 # An empty suite is a NOTE, not an early exit: with more than one directory,
 # tests/parse having no cases must not stop tests/lex from running.
-test: all
+test: all $(UNIT_BINS)
 	@bin='$(abspath $(BIN))'; pass=0; fail=0; \
+	for b in $(UNIT_BINS); do \
+	  n=`basename "$$b"`; \
+	  if ./"$$b"; then \
+	    echo "PASS  unit/$$n"; pass=$$((pass+1)); \
+	  else \
+	    echo "FAIL  unit/$$n"; fail=$$((fail+1)); \
+	  fi; \
+	done; \
 	for suite in $(TEST_SUITES); do \
 	  d=`echo "$$suite" | cut -d: -f1`; flag=`echo "$$suite" | cut -d: -f2`; \
 	  s=`basename "$$d"`; \
@@ -214,6 +260,20 @@ test: all
 	done; \
 	echo "$$pass passed, $$fail failed"; \
 	[ "$$fail" = 0 ]
+
+# The unit binaries on their own, for when the golden suites are not what is
+# being worked on. Deliberately NOT a second tally: it stops at the first
+# failure and prints whatever that binary printed, because the count belongs in
+# one place and `make test` is where it is. Running this is never a substitute -
+# `make test` runs these too, and CI runs `make test`.
+unit: $(UNIT_BINS)
+	@if [ -z "$(UNIT_BINS)" ]; then \
+	  echo "note: no unit tests in $(UNIT_DIR)/ - add NAME.cpp there"; \
+	fi; \
+	for b in $(UNIT_BINS); do \
+	  echo "running unit/`basename $$b`"; \
+	  ./"$$b" || exit 1; \
+	done
 
 # Records the CURRENT output of every case as its expected output. This is how
 # expected files get created: write NAME.gry by hand, run bless, then READ what

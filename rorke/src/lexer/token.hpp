@@ -137,19 +137,28 @@ std::string_view token_kind_name(TokenKind tok);
 // with no default case, like token_kind_name, so adding an enumerator makes
 // -Wswitch name this function rather than silently omitting a spelling.
 //
-// SPELLINGS ARE NOW WRITTEN DOWN TWICE, DELIBERATELY. This function maps
+// SPELLINGS ARE WRITTEN DOWN TWICE, DELIBERATELY. This function maps
 // kind -> spelling; keyword_or_identifier, command and punctuation below map
-// spelling -> kind. Nothing makes the two directions agree, and -Wswitch cannot
-// help: it catches a MISSING case, never a wrong string. Renaming a primitive -
-// `\id` to `\identity`, say - therefore means editing the table below AND the
-// switch behind this declaration, and getting it half right produces a compiler
-// that rejects the old spelling while its diagnostics still demand it.
+// spelling -> kind. The compiler itself does nothing to make the two directions
+// agree, and -Wswitch cannot help: it catches a MISSING case, never a wrong
+// string. Renaming a primitive - `\id` to `\identity`, say - therefore means
+// editing the table below AND the switch behind this declaration, and getting
+// it half right produces a compiler that rejects the old spelling while its
+// diagnostics still demand it.
 //
-// Accepted for now rather than solved, at four spellings per direction. The two
-// ways out, when it stops feeling theoretical: one {kind, spelling} table that
-// both directions consult, which makes divergence impossible; or a test that
-// round-trips every kind with a spelling through both functions, which makes it
-// loud. Prefer the test first - it costs nothing and needs no restructuring.
+// A TEST CLOSES IT: tests/unit/token_roundtrip.cpp strips the quotes off every
+// kind's spelling, feeds it back through whichever of the three lookups the
+// spelling's own shape selects, and requires the same kind out. Divergence in
+// either direction fails `make test` by name. That test also pins down the
+// quoting rule above, since it asserts that a kind carries quotes exactly when
+// it has one spelling to quote.
+//
+// So the duplication is now LOUD rather than silent, which was the cheap half
+// of the fix. The other way out is still open and still better: one
+// {kind, spelling} table that both directions consult, which would make
+// divergence impossible rather than merely detected. Worth doing when the
+// table outgrows four spellings per direction, and no earlier - the test costs
+// nothing and needs no restructuring, which is why it came first.
 std::string_view token_kind_spelling(TokenKind tok);
 
 // --- Spelling -> kind: the three lookups the scanners need -----------------
@@ -159,8 +168,9 @@ std::string_view token_kind_spelling(TokenKind tok);
 //
 // The opposite direction is token_kind_spelling, not token_kind_name - names
 // are enumerator spellings and these are source spellings. Any edit to a key
-// below has to be mirrored there; see the note on that declaration for why
-// nothing enforces it.
+// below has to be mirrored there, and tests/unit/token_roundtrip.cpp is what
+// catches it when it is not; see the note on that declaration for why the
+// compiler itself still does not enforce it.
 //
 // They are three functions rather than one because the three categories differ
 // in whether the lookup is TOTAL, and the return type is where that shows:
