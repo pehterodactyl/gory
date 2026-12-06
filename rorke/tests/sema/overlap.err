@@ -1,0 +1,4 @@
+overlap.gry:2:10: error: morphism 'f' is defined in terms of itself
+overlap.gry:2:24: note: 'f' uses 'g' here
+overlap.gry:3:24: note: 'g' uses 'k' here
+overlap.gry:5:24: note: 'k' uses 'f' here

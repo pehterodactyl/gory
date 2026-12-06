@@ -1,0 +1,11 @@
+object A;
+morphism f1 : A \to A = f2;
+morphism f2 : A \to A = f3;
+morphism f3 : A \to A = f4;
+morphism f4 : A \to A = f5;
+morphism f5 : A \to A = f6;
+morphism f6 : A \to A = f7;
+morphism f7 : A \to A = f8;
+morphism f8 : A \to A = f9;
+morphism f9 : A \to A = f10;
+morphism f10 : A \to A = f1;

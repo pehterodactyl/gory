@@ -1,0 +1,5 @@
+object A;
+morphism f : A \to A = g \circ h;
+morphism g : A \to A = k;
+morphism h : A \to A = k;
+morphism k : A \to A = f;

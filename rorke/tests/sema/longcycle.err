@@ -1,0 +1,11 @@
+longcycle.gry:2:10: error: morphism 'f1' is defined in terms of itself
+longcycle.gry:2:25: note: 'f1' uses 'f2' here
+longcycle.gry:3:25: note: 'f2' uses 'f3' here
+longcycle.gry:4:25: note: 'f3' uses 'f4' here
+longcycle.gry:5:25: note: 'f4' uses 'f5' here
+longcycle.gry:6:25: note: 'f5' uses 'f6' here
+longcycle.gry:7:25: note: 'f6' uses 'f7' here
+longcycle.gry:8:25: note: 'f7' uses 'f8' here
+longcycle.gry:9:25: note: 'f8' uses 'f9' here
+longcycle.gry:10:25: note: 'f9' uses 'f10' here
+longcycle.gry:11:26: note: 'f10' uses 'f1' here
